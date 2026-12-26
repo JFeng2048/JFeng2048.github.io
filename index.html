@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTHERWHERE · Issue Nº 2048 — 来自午后彼岸的期刊</title>
+  <meta name="description" content="OTHERWHERE — a surrealist digital periodical from the far side of the afternoon. Edited by JFeng2048." />
+  <meta property="og:title" content="OTHERWHERE · Issue Nº 2048" />
+  <meta property="og:description" content="A periodical from the far side of the afternoon. 来自午后彼岸的期刊。" />
+  <meta name="theme-color" content="#f2ece1" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=DM+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Loader -->
+  <div id="loader" aria-live="polite">
+    <div class="loader-inner">
+      <div class="loader-logo">OTHERWHERE</div>
+      <div class="loader-line"><span></span></div>
+      <p>正在装订梦境 · binding the dream…</p>
+    </div>
+  </div>
+
+  <!-- Fixed chrome -->
+  <header class="chrome topbar">
+    <a href="#cover" class="brand" data-jump="0">OTHERWHERE</a>
+    <div class="issue">Nº 2048 <i>·</i> Winter <i>·</i> 冬季号</div>
+    <nav class="controls">
+      <button id="toc-btn" type="button">目录 <em>Contents</em></button>
+      <button id="levity-btn" type="button" aria-pressed="false">失重 <em>Levity</em> <b class="dot"></b></button>
+    </nav>
+  </header>
+  <div class="chrome rail" aria-hidden="true">A Periodical from the Far Side of the Afternoon · Nº 2048</div>
+  <div class="chrome progress" aria-hidden="true"><span></span></div>
+  <div class="chrome folio" aria-live="polite"><span class="folio-no">p. 01</span><span class="folio-title">Cover</span></div>
+
+  <!-- Cursor -->
+  <div id="cursor" aria-hidden="true"><div class="ring"></div><div class="dot"></div><div class="label"></div></div>
+
+  <!-- Museum label card -->
+  <aside id="card" class="card" hidden>
+    <button class="card-close" type="button" aria-label="Close">×</button>
+    <div class="card-no"></div>
+    <h3 class="card-title"></h3>
+    <div class="card-sub"></div>
+    <dl class="card-meta"></dl>
+    <p class="card-text"></p>
+  </aside>
+
+  <!-- Table of contents -->
+  <div id="toc" hidden>
+    <button class="toc-close" type="button" aria-label="Close contents">×</button>
+    <div class="toc-head"><span>Contents</span><span>目录</span><span>Nº 2048</span></div>
+    <ol class="toc-list">
+      <li><a data-jump="0" href="#cover"><b>00</b><span>Cover<small>封面 · 一扇通往夜晚的门</small></span><i>p. 01</i></a></li>
+      <li><a data-jump="1" href="#editor"><b>01</b><span>Letter from the Editor<small>编者按 · 致隐形的读者</small></span><i>p. 02</i></a></li>
+      <li><a data-jump="2" href="#museum"><b>02</b><span>The Museum of Things That Refuse to Fall<small>拒绝坠落之物博物馆</small></span><i>p. 07</i></a></li>
+      <li><a data-jump="3" href="#clocks"><b>03</b><span>Elastic Afternoons<small>弹性午后：论时间的融点</small></span><i>p. 19</i></a></li>
+      <li><a data-jump="4" href="#weather"><b>04</b><span>Indoor Weather<small>室内天气预报</small></span><i>p. 28</i></a></li>
+      <li><a data-jump="5" href="#ghosts"><b>05</b><span>Ghosts of the Digital Attic<small>数字阁楼里的幽灵</small></span><i>p. 36</i></a></li>
+      <li><a data-jump="6" href="#classifieds"><b>06</b><span>Classifieds from Elsewhere<small>彼岸分类广告</small></span><i>p. 44</i></a></li>
+      <li><a data-jump="7" href="#masthead"><b>07</b><span>Masthead &amp; Colophon<small>编辑部 · 版权页 · 致编辑的信</small></span><i>p. 48</i></a></li>
+    </ol>
+  </div>
+
+  <main id="pages">
+    <!-- 00 · COVER -->
+    <section class="page cover" id="cover" data-title="Cover" data-page="01">
+      <div class="cover-meta reveal">
+        <span>Issue Nº 2048</span><span>Winter · 冬季号</span><span>Price: one forgotten dream</span>
+      </div>
+      <h1 class="logo reveal" aria-label="OTHERWHERE">OTHER<span class="flip">W</span>HERE</h1>
+      <p class="cover-sub reveal">A Periodical from the Far Side of the Afternoon <span>来自午后彼岸的期刊</span></p>
+
+      <ul class="coverlines">
+        <li class="reveal"><b>I.</b> The Museum of Things That <em>Refuse to Fall</em><span>拒绝坠落之物博物馆</span></li>
+        <li class="reveal"><b>II.</b> <em>Elastic</em> Afternoons<span>论时间的融点</span></li>
+        <li class="reveal"><b>III.</b> Indoor <em>Weather</em><span>客厅阵雨，局部有回忆</span></li>
+        <li class="reveal"><b>IV.</b> Ghosts of the <em>Digital Attic</em><span>数字阁楼里的幽灵</span></li>
+      </ul>
+
+      <div class="cover-side vertical reveal">本期附赠：一扇通往夜晚的门（请随手关门）</div>
+
+      <div class="barcode reveal" aria-hidden="true"><div class="bars"></div><span>9 772048 000126</span></div>
+      <div class="scroll-cue"><span>Scroll to fall upward</span><i></i><span>向下滚动 · 坠入</span></div>
+    </section>
+
+    <!-- 01 · EDITOR -->
+    <section class="page" id="editor" data-title="Letter from the Editor" data-page="02">
+      <article class="leaf left" style="--tilt:-1.2deg">
+        <div class="kicker reveal">Editor's Letter · 编者按</div>
+        <h2 class="title reveal">To the <em>Invisible</em> Reader</h2>
+        <p class="zh-title reveal">致隐形的读者</p>
+        <div class="body">
+          <p class="reveal dropcap">亲爱的读者：你眼前的这本刊物，并不印刷在任何一种已知的纸上。它装订于一个下午的褶皱里——那种你明明在午睡，却清楚听见窗外有人在搬运云朵的下午。</p>
+          <p class="reveal">在这一期里，我们拜访了一座所有展品都拒绝坠落的博物馆；测量了一只钟表融化时的温度；在一间室内下雨的房间里，撑着伞读完了一整本诗集。我们还追踪了几位住在浏览器标签页里的幽灵，它们比你想象中更孤独，也更有礼貌。</p>
+          <p class="reveal">请慢慢翻阅。如果某个物体朝你眨眼，那不是错觉——是它先认出了你。</p>
+        </div>
+        <div class="signature reveal">
+          <span class="sig-name">JFeng2048</span>
+          <span class="sig-role">编者 · Editor-in-Chief</span>
+        </div>
+        <p class="hint reveal">◉ 右边那位读者没有脸。试着点一点他的帽子，或者那只“不是烟斗”的东西。</p>
+        <div class="page-no">— 02 —</div>
+      </article>
+    </section>
+
+    <!-- 02 · MUSEUM -->
+    <section class="page" id="museum" data-title="The Museum of Things That Refuse to Fall" data-page="07">
+      <article class="leaf right taped" style="--tilt:1deg">
+        <div class="kicker reveal">Feature I · 特稿 一</div>
+        <h2 class="title reveal">The Museum of Things That <em>Refuse to Fall</em></h2>
+        <p class="zh-title reveal">拒绝坠落之物博物馆</p>
+        <p class="deck reveal">A quiet rebellion against the oldest law in the universe.</p>
+        <div class="body">
+          <p class="reveal dropcap">这座博物馆没有屋顶，因为它不需要。馆内的每一件展品，都在某个寻常的清晨做出了同一个决定：不再坠落。</p>
+          <p class="reveal">馆长告诉我们，最先出逃的是一只梨。它在离开枝头的瞬间犹豫了——也许是因为风，也许是因为它突然想起，自己从未见过天空的背面。总之，它停在了半空。此后，钥匙、茶杯、棋子和一条鱼纷纷效仿。重力委员会多次发函，均被退回，信封上写着：“查无此物”。</p>
+          <blockquote class="pull reveal">重力不是法律，<br />只是一个被普遍接受的建议。</blockquote>
+          <p class="reveal">如今，参观者需要抬头才能看到藏品。馆方提示：请勿对展品施加任何形式的期待——它们最讨厌被期待落下。</p>
+        </div>
+        <p class="hint reveal">◉ 点击漂浮的展品，阅读它们的说明牌。</p>
+        <div class="page-no">— 07 —</div>
+      </article>
+    </section>
+
+    <!-- 03 · CLOCKS -->
+    <section class="page" id="clocks" data-title="Elastic Afternoons" data-page="19">
+      <article class="leaf left" style="--tilt:-0.6deg">
+        <div class="kicker reveal">Feature II · 特稿 二</div>
+        <h2 class="title reveal"><em>Elastic</em> Afternoons</h2>
+        <p class="zh-title reveal">弹性午后：论时间的融点</p>
+        <p class="deck reveal">At what temperature does an hour begin to soften?</p>
+        <div class="body two-col">
+          <p class="reveal dropcap">所有在八月午后打过盹的人都知道：时间在高温下会变软。它先从秒针的尖端开始弯曲，然后整只钟表像一块被遗忘在窗台上的奶酪，慢慢垂过桌沿、树枝，以及你没有说出口的那句话。</p>
+          <p class="reveal">物理学家称之为“时间的塑性形变”，诗人称之为“下午”。我们走访了一片专门晾晒钟表的荒原：三点钟被挂在枯枝上风干，四点一刻铺在石台上晒太阳，而一只怀表正浮在空中，努力回忆自己是从哪一秒开始走丢的。</p>
+          <p class="reveal">据当地蚂蚁报告，融化的时间尝起来像焦糖，略带一点铁锈味。</p>
+        </div>
+        <blockquote class="pull reveal">我们并没有浪费时间。<br />是时间，在我们身上缓慢地流淌。</blockquote>
+        <p class="hint reveal">◉ 将光标移向钟表——在你的注视下，它们融化得更快，指针也会倒流。滚动得越快，时间越慌张。</p>
+        <div class="page-no">— 19 —</div>
+      </article>
+      <div class="marginalia vertical reveal">一分钟有多长，取决于你站在门的哪一边。</div>
+    </section>
+
+    <!-- 04 · WEATHER -->
+    <section class="page" id="weather" data-title="Indoor Weather" data-page="28">
+      <article class="leaf right" style="--tilt:0.8deg">
+        <div class="kicker reveal">Report · 天气</div>
+        <h2 class="title reveal">Indoor <em>Weather</em></h2>
+        <p class="zh-title reveal">室内天气预报</p>
+        <p class="deck reveal">Today: scattered nostalgia in the living room, light rain near the armchair.</p>
+        <div class="body">
+          <p class="reveal dropcap">据本刊气象部门观测，一团低压云系已于今晨七时许进入客厅，目前滞留在扶手椅上方，暂无离开迹象。专家分析，这团云很可能是从墙上那幅画里溜出来的——那幅画画的，正是窗外。</p>
+        </div>
+        <table class="forecast reveal">
+          <thead><tr><th>Room 房间</th><th>Weather 天气</th><th>Note 备注</th></tr></thead>
+          <tbody>
+            <tr><td>客厅</td><td>阵雨 ☂</td><td>请把书挪到雨的另一侧</td></tr>
+            <tr><td>书房</td><td>多回忆</td><td>午后有零星旧事，局部可达童年</td></tr>
+            <tr><td>走廊</td><td>薄雾</td><td>能见度约等于半句晚安</td></tr>
+            <tr><td>卧室</td><td>晴转彩虹</td><td>夜间偶有流星掉进拖鞋</td></tr>
+            <tr><td>阁楼</td><td>未知</td><td>已经三年没有人上去看过</td></tr>
+          </tbody>
+        </table>
+        <p class="footnote reveal">* 墙上那幅画里，也有一间正在下雨的房间。画里的画里，也是。</p>
+        <p class="hint reveal">◉ 点击房间里的云：它会打一个雷，然后改变心情。</p>
+        <div class="page-no">— 28 —</div>
+      </article>
+    </section>
+
+    <!-- 05 · GHOSTS -->
+    <section class="page" id="ghosts" data-title="Ghosts of the Digital Attic" data-page="36">
+      <article class="leaf left taped" style="--tilt:-1deg">
+        <div class="kicker reveal">Field Guide · 田野指南</div>
+        <h2 class="title reveal">Ghosts of the <em>Digital Attic</em></h2>
+        <p class="zh-title reveal">数字阁楼里的幽灵</p>
+        <p class="deck reveal">A field guide to the gentle spirits haunting our machines.</p>
+        <div class="body">
+          <p class="reveal dropcap">每一台计算机都有一间阁楼。那里堆放着被关闭的窗口、没有保存的草稿，以及你曾发誓“稍后阅读”的一切。而凡有阁楼之处，必有幽灵。</p>
+        </div>
+        <dl class="guide">
+          <div class="reveal"><dt><b>i.</b> 第三十七个标签页 <em>The 37th Tab</em></dt><dd>你打开它，是为了以后再看。它至今仍在等待，耐心得近乎温柔。</dd></div>
+          <div class="reveal"><dt><b>ii.</b> 四〇四之灵 <em>The 404</em></dt><dd>居住于不存在的页面。性情安静，喜欢被偶然拜访，但从不挽留来客。</dd></div>
+          <div class="reveal"><dt><b>iii.</b> 加载圈修行者 <em>The Spinner</em></dt><dd>终生绕着自己旋转。据说已经非常接近开悟，只差最后的百分之一。</dd></div>
+          <div class="reveal"><dt><b>iv.</b> 未保存的叹息 <em>The Unsaved</em></dt><dd>只在断电的一瞬间出现，留下一声极轻的“啊”。</dd></div>
+          <div class="reveal"><dt><b>v.</b> 光标纪念碑 <em>The Pointer</em></dt><dd>所有点击过的手指，都在这里留下了一点体温。它是阁楼里唯一的纪念碑。</dd></div>
+        </dl>
+        <p class="hint reveal">◉ 用光标靠近那座像素纪念碑——它会因为害羞而散开。</p>
+        <div class="page-no">— 36 —</div>
+      </article>
+    </section>
+
+    <!-- 06 · CLASSIFIEDS -->
+    <section class="page" id="classifieds" data-title="Classifieds from Elsewhere" data-page="44">
+      <div class="classifieds-wrap">
+        <header class="cl-head reveal">
+          <div class="kicker">Classifieds · 分类广告</div>
+          <h2 class="title">Classifieds from <em>Elsewhere</em></h2>
+          <p class="zh-title">彼岸分类广告 · 每行收费一枚贝壳</p>
+        </header>
+        <div class="cl-grid">
+          <div class="ad reveal"><h4>寻物 · LOST</h4><p>一个影子，名叫“星期二”。最后一次出现于傍晚六点的电线杆旁。拾获者请勿踩踏，它怕痒。</p></div>
+          <div class="ad boxed reveal"><h4>出租 · TO LET</h4><p>海边阁楼一间，只在退潮时存在。朝南，有月光。租金：每月三个好梦，押一付一。</p></div>
+          <div class="ad reveal"><h4>交换 · SWAP</h4><p>以一整个冬天的午觉，换一个不会醒来的夏夜。非诚勿扰。</p></div>
+          <div class="ad inverse reveal"><h4>招聘 · WANTED</h4><p>云朵修剪师一名。要求：恐高（以确保足够谨慎），能分辨十七种白色。</p></div>
+          <div class="ad reveal"><h4>出售 · FOR SALE</h4><p>二手地平线，轻微弯曲，九成新。适合摆放在客厅或任何需要远方的地方。</p></div>
+          <div class="ad reveal"><h4>征友 · SEEKING</h4><p>一只左脚的袜子，寻找志同道合的另一只左脚。我们不必凑成一双。</p></div>
+          <div class="ad boxed reveal"><h4>声明 · NOTICE</h4><p>本人自即日起不再对月亮负责。此后月亮的圆缺，与本人无关。</p></div>
+          <div class="ad reveal"><h4>课程 · LESSONS</h4><p>如何在梦里完整地读完一封信。字会移动者，可全额退费。</p></div>
+          <div class="ad reveal"><h4>失物招领 · FOUND</h4><p>一段旋律，三个音符，有点跑调。曾在电梯里被人哼过一半。</p></div>
+          <div class="ad oracle reveal">
+            <h4>梦话签 · ORACLE</h4>
+            <p class="oracle-text">投一枚硬币，抽一句梦话。</p>
+            <button type="button" id="oracle-btn">投币 ◎ Insert coin</button>
+          </div>
+        </div>
+        <p class="hint center reveal">◉ 点击那些气球——它们会去天上散一会儿步。</p>
+        <div class="page-no">— 44 —</div>
+      </div>
+    </section>
+
+    <!-- 07 · MASTHEAD / ABOUT -->
+    <section class="page" id="masthead" data-title="Masthead &amp; Colophon" data-page="48">
+      <article class="leaf left taped" style="--tilt:-0.8deg">
+        <div class="kicker reveal">Colophon · 版权页</div>
+        <h2 class="title reveal">The <em>Masthead</em></h2>
+        <p class="zh-title reveal">本刊编辑部</p>
+        <dl class="mast reveal">
+          <div><dt>主编 · 漂浮物建筑师<small>Editor-in-Chief &amp; Architect of Floating Things</small></dt><dd class="who">JFeng2048</dd></div>
+          <div><dt>日间身份<small>By Day</small></dt><dd>Software Engineer</dd></div>
+          <div><dt>特约观察员<small>Contributing Watcher</small></dt><dd>月之眼</dd></div>
+          <div><dt>气象记者<small>Weather Correspondent</small></dt><dd>一朵借来的云</dd></div>
+          <div><dt>校对<small>Proofreading</small></dt><dd>第三十七个标签页</dd></div>
+          <div><dt>印刷<small>Printed by</small></dt><dd>WebGL，于你的屏幕之上</dd></div>
+        </dl>
+        <div class="about reveal">
+          <h3>关于编者 <em>About the Editor</em></h3>
+          <p><b>JFeng2048</b> 是一名软件工程师。白天，用代码写让机器听懂的句子；夜里，用同样的代码，装订这本让人不太听得懂的杂志。相信每一段程序都是一个小小的世界——而每一个世界，都应该留一扇通往别处的门。</p>
+        </div>
+        <div class="letters reveal">
+          <div>
+            <h3>致编辑的信 <em>Letters to the Editor</em></h3>
+            <p>本刊只受理经由 GitHub 寄出的来信。</p>
+          </div>
+          <a class="stamp" href="https://github.com/JFeng2048" target="_blank" rel="noopener">
+            <span class="stamp-inner">
+              <span class="stamp-top">POSTE · ELSEWHERE</span>
+              <span class="stamp-main">GitHub</span>
+              <span class="stamp-handle">@JFeng2048 ↗</span>
+              <span class="stamp-val">2048</span>
+            </span>
+          </a>
+        </div>
+        <p class="hint reveal">◉ 或者，点击那只漂浮的信封。</p>
+        <p class="colophon reveal">本刊以 Three.js 构建，排版使用 Bodoni Moda、Cormorant Garamond 与 Noto Serif SC。制作过程中，没有任何物体坠落。<br />© 2026 OTHERWHERE · Issue Nº 2048 · Printed on dreams.</p>
+        <div class="fin reveal">
+          <span>— FIN —</span>
+          <button type="button" data-jump="0" class="back-top">Return to the Cover ↑ <em>回到封面</em></button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <noscript><p class="noscript">这本杂志需要 JavaScript 才能漂浮起来。</p></noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
