@@ -8,9 +8,19 @@
   <meta property="og:title" content="OTHERWHERE · Issue Nº 2048" />
   <meta property="og:description" content="A periodical from the far side of the afternoon. 来自午后彼岸的期刊。" />
   <meta name="theme-color" content="#f2ece1" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='#f2ece1'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='14' fill='#fbf8f2' stroke='#1f1b17' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='9' fill='#5f86a6'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='#1f1b17'/%3E%3Ccircle cx='35' cy='29' r='1.8' fill='#fff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="/src/style.css" />
+  <!-- Lets the unbundled source run directly (e.g. branch-based Pages); Vite bundles three itself in production. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+      }
+    }
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=DM+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet" />
 </head>
 <body>

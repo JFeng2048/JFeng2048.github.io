@@ -1,4 +1,3 @@
-import './style.css';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createSky, createGround, createGiants, HORIZON } from './world/environment.js';
